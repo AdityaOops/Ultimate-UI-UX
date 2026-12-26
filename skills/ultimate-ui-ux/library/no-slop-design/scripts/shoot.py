@@ -27,6 +27,7 @@ import argparse
 import html
 import json
 import os
+import pathlib
 import re
 import shutil
 import subprocess
@@ -38,6 +39,10 @@ sys.path.insert(0, HERE)
 from design_log import LANGUAGE  # noqa: E402 — the nine axes and their vocabulary live with the recorder
 MAX_H = 16000          # Chrome refuses larger windows; longer pages are cut and reported
 PHONE_W, PHONE_H = 375, 812
+
+
+def file_url(path: str) -> str:
+    return pathlib.Path(path).absolute().as_uri()
 
 
 def find_chrome(explicit: str | None) -> str | None:
@@ -575,7 +580,7 @@ def fetch(url: str, dest: str) -> str | None:
     body = re.sub(r"(<head[^>]*>)", r"\1" + base, body, count=1, flags=re.I) if re.search(r"<head[^>]*>", body, re.I) else base + body
     with open(dest, "w", encoding="utf-8") as fh:
         fh.write(body)
-    return "file://" + dest
+    return file_url(dest)
 
 
 def profile_mode(args, binary: str) -> int:
@@ -597,14 +602,14 @@ def profile_mode(args, binary: str) -> int:
             path = os.path.abspath(target)
             if not os.path.exists(path):
                 results.append({"page": target, "error": "does not exist"}); continue
-            src = "file://" + path
+            src = file_url(path)
         fetched = bool(re.match(r"^https?:", target))
         desk, scripts = {"error": "did not load"}, False
         for scripts in ((False, True) if fetched else (False,)):
             purl = os.path.join(out, f"_probe-{i}.html")
             with open(purl, "w", encoding="utf-8") as fh:
                 fh.write(wrapper(src, args.width, 800, None, None, probe=True, fetched=fetched, scripts=scripts))
-            r = chrome(binary, "file://" + purl, ["--dump-dom", f"--window-size={max(args.width, 500)},800"])
+            r = chrome(binary, file_url(purl), ["--dump-dom", f"--window-size={max(args.width, 500)},800"])
             m = re.search(r'<pre id="nsd-out"[^>]*>(.*?)</pre>', r.stdout if r else "", re.S)
             try:
                 desk = json.loads(html.unescape(m.group(1))) if m and m.group(1) != "pending" else {"error": "did not load"}
@@ -622,7 +627,7 @@ def profile_mode(args, binary: str) -> int:
         png = os.path.join(out, f"language-{i}.png")
         if os.path.exists(png):
             os.remove(png)
-        chrome(binary, "file://" + surl, [f"--window-size={args.width},1600", f"--screenshot={png}", "--force-device-scale-factor=0.5"])
+        chrome(binary, file_url(surl), [f"--window-size={args.width},1600", f"--screenshot={png}", "--force-device-scale-factor=0.5"])
         surf = chroma = None
         if os.path.exists(png):
             surf = design_log.polarity(design_log.dark_share([png]))
@@ -707,7 +712,7 @@ def main() -> int:
         if not os.path.exists(path):
             print(f"shoot.py: {args.page} does not exist")
             return 2
-        src, page_dir = "file://" + path, os.path.dirname(path)
+        src, page_dir = file_url(path), os.path.dirname(path)
         project = os.path.basename(page_dir) or "page"
     out = os.path.abspath(args.out or os.path.join(tempfile.gettempdir(), "nsd-shots", project + ("-dark" if args.scheme == "dark" else "")))
     if page_dir and (out + os.sep).startswith(page_dir + os.sep) and os.sep + "design" + os.sep not in out + os.sep:
@@ -725,7 +730,7 @@ def main() -> int:
         p = os.path.join(out, name)
         with open(p, "w", encoding="utf-8") as fh:
             fh.write(content)
-        return "file://" + p
+        return file_url(p)
 
     def probe(w: int, h: int, acts=None) -> dict:
         url = write(f"_probe-{w}.html", wrapper(src, w, h, acts, args.expect, probe=True))

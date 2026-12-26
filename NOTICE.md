@@ -23,6 +23,7 @@ Exact versions are in `library/SOURCES.txt`. The license text sits in each folde
 - Only guidance and working tools were kept. Demo sites, tests, large media and installers were left out.
 - Every `SKILL.md` was renamed `GUIDE.md`, and mentions of that file name inside the Markdown files were updated.
 - A `hooks` block was removed from the front matter of `taste/GUIDE.md`, because the script it calls is not bundled.
+- `no-slop-design/scripts/shoot.py` was changed to build file addresses in a way that works on Windows.
 - Hallmark's theme pictures and Anthropic's theme showcase PDF were removed.
 
 `tools/build-library.sh` performs all of these steps, so they can be checked or repeated.

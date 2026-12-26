@@ -12,15 +12,25 @@
   uiux.py themes <genre> "<brief>"                    three theme directions
                                                       genre: editorial, modern-minimal, atmospheric, playful
   uiux.py photos "<subject>"                          Wikimedia Commons candidates with credits
+  uiux.py originals [folder]                          download the ten full source repositories (about 600 MB)
   uiux.py doctor                                      what works on this machine
 
-Needs Python 3.8+. Node 18+ adds the second linter, themes and photos. No packages to install.
+Works on Windows, macOS and Linux. On Windows run it with `python` or `py -3`.
+Needs Python 3.9+. Node 18+ adds the second linter, themes and photos. No packages to install.
 """
 import json
 import os
 import shutil
 import subprocess
 import sys
+import tempfile
+
+# Windows consoles often default to a legacy code page. Use UTF-8 here and in every tool started from here.
+os.environ["PYTHONUTF8"] = "1"
+os.environ["PYTHONIOENCODING"] = "utf-8"
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(encoding="utf-8", errors="replace")
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LIB = os.path.join(os.path.dirname(HERE), "library")
@@ -47,6 +57,51 @@ def run(cmd):
 
 def py(folder, script, args):
     return run([sys.executable, os.path.join(folder, script), *args])
+
+
+def find_chrome():
+    """Chrome, Chromium or Edge. Windows and macOS rarely put them on PATH."""
+    paths = [os.environ.get("CHROME"), os.environ.get("CHROME_PATH")]
+    for root in ("PROGRAMFILES", "PROGRAMFILES(X86)", "LOCALAPPDATA"):
+        if os.environ.get(root):
+            paths += [os.path.join(os.environ[root], "Google", "Chrome", "Application", "chrome.exe"),
+                      os.path.join(os.environ[root], "Microsoft", "Edge", "Application", "msedge.exe")]
+    for root in ("/Applications", os.path.expanduser("~/Applications")):
+        paths += [f"{root}/{app}.app/Contents/MacOS/{app}" for app in ("Google Chrome", "Chromium", "Microsoft Edge")]
+    paths += [shutil.which(n) for n in ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser",
+                                        "chrome", "msedge")]
+    return next((p for p in paths if p and os.path.isfile(p)), None)
+
+
+def shoot(args):
+    chrome = find_chrome()
+    if chrome and not any(a.split("=")[0] == "--chrome" for a in args):
+        args = [*args, "--chrome", chrome]
+    return py(NSD, "shoot.py", args)
+
+
+def originals(args):
+    if not shutil.which("git"):
+        print("This command needs git.", file=sys.stderr)
+        return 3
+    out = os.path.abspath(args[0] if args else "ui-ux-originals")
+    with open(os.path.join(LIB, "SOURCES.txt"), encoding="utf-8") as f:
+        sources = [line.split() for line in f if line.strip()]
+    for repo, sha in sources:
+        folder = os.path.join(out, repo.replace("/", "__"))
+        if os.path.isdir(os.path.join(folder, ".git")):
+            print(f"have {repo}")
+            continue
+        print(f"getting {repo}", flush=True)
+        os.makedirs(folder, exist_ok=True)
+        for step in (["init", "-q"], ["config", "core.longpaths", "true"],
+                     ["fetch", "-q", "--depth", "1", f"https://github.com/{repo}", sha],
+                     ["checkout", "-q", "FETCH_HEAD"]):
+            if run(["git", "-C", folder, *step]):
+                print(f"could not get {repo}", file=sys.stderr)
+                return 1
+    print(f"done: {out}")
+    return 0
 
 
 def need_node():
@@ -139,16 +194,12 @@ def check(args):
 
 
 def doctor(_):
-    chrome = next((c for c in ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "chrome", "msedge")
-                   if shutil.which(c)), None)
-    mac = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-    if not chrome and os.path.exists(mac):
-        chrome = mac
+    chrome = find_chrome()
     print(f"Python  {sys.version.split()[0]}  check, contrast, scale, tokens, search, system")
     node = shutil.which("node")
     version = subprocess.run([node, "--version"], stdout=subprocess.PIPE).stdout.decode().strip() if node else None
-    print(f"Node    {version or 'not found'}  craft checks, themes, photos")
-    print(f"Chrome  {chrome or 'not found on PATH'}  shoot")
+    print(f"Node    {version or 'not found, get it from nodejs.org'}  craft checks, themes, photos")
+    print(f"Chrome  {chrome or 'not found, set CHROME to its full path'}  shoot")
     missing = [d for d in ("affectui", "anthropic", "design-anti-slop", "emil", "hallmark", "impeccable",
                            "no-slop-design", "no-slop-ui", "taste", "ui-ux-pro-max")
                if not os.path.isdir(os.path.join(LIB, d))]
@@ -162,7 +213,7 @@ def themes(args):
         print(f"usage: uiux.py themes <{'|'.join(genres)}> \"<brief>\"", file=sys.stderr)
         return 2
     p = subprocess.run([need_node(), os.path.join(HALL, "theme.mjs"), "deal", "--genre", args[0], "--prompt",
-                        " ".join(args[1:])], stdout=subprocess.PIPE)
+                        " ".join(args[1:])], stdout=subprocess.PIPE, cwd=tempfile.gettempdir())  # it leaves a small state file
     for line in p.stdout.decode("utf-8", "replace").splitlines():
         if line[:2] in ("1.", "2.", "3."):
             print(line.replace(".jpg", ".md").replace("references/themes/", "library/hallmark/references/themes/"))
@@ -179,7 +230,8 @@ def main():
         "check": check,
         "doctor": doctor,
         "themes": themes,
-        "shoot": lambda a: py(NSD, "shoot.py", a),
+        "shoot": shoot,
+        "originals": originals,
         "contrast": lambda a: py(NSD, "contrast.py", a),
         "scale": lambda a: py(NSD, "type_scale.py", a),
         "tokens": lambda a: py(NSD, "build_tokens.py", a),

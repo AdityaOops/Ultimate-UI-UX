@@ -37,4 +37,4 @@ These need tools or media that are not bundled. If a file calls them, skip the s
 - `hallmark` theme pictures: use each theme's written description
 - demo sites, tests and install scripts
 
-The full originals are pinned in `library/SOURCES.txt`; run `scripts/fetch-originals.sh` to download them.
+The full originals are pinned in `library/SOURCES.txt`; run `uiux.py originals <folder>` to download them (about 600 MB, needs git).

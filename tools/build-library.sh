@@ -72,5 +72,17 @@ t2 = re.sub(r"\nhooks:\n.*?\n---\n", "\n---\n", t, count=1, flags=re.S)
 assert t2 != t, "hook block not found"
 open(p, "w", encoding="utf-8").write(t2)
 PY
+# On Windows "file://" + a path is not a valid address. Build file addresses properly.
+python3 -I - "$LIB/no-slop-design/scripts/shoot.py" <<'PY'
+import re, sys
+p = sys.argv[1]; t = open(p, encoding="utf-8").read()
+t, n = re.subn(r'"file://" \+ (\w+)', r"file_url(\1)", t)
+assert n >= 6, n
+mark = "\ndef find_chrome("
+assert mark in t
+t = t.replace(mark, '\ndef file_url(path: str) -> str:\n    return pathlib.Path(path).absolute().as_uri()\n\n' + mark, 1)
+t = t.replace("import os\n", "import os\nimport pathlib\n", 1)
+open(p, "w", encoding="utf-8").write(t)
+PY
 find "$LIB" -name '.DS_Store' -delete
 { for r in "$SRC"/*__*/; do n="$(basename "$r")"; echo "${n/__//} $(git -C "$r" rev-parse HEAD)"; done; } > "$LIB/SOURCES.txt"

@@ -43,7 +43,7 @@ for (const [label, dir] of targets) {
   }
   if (args.includes('--uninstall')) {
     const had = existsSync(dir);
-    rmSync(dir, { recursive: true, force: true });
+    rmSync(dir, { recursive: true, force: true, maxRetries: 5 });
     console.log(had ? `Removed ${dir}` : `Not installed at ${dir}`);
     continue;
   }
@@ -52,8 +52,14 @@ for (const [label, dir] of targets) {
   mkdirSync(dirname(dir), { recursive: true });
   rmSync(temp, { recursive: true, force: true });
   cpSync(source, temp, { recursive: true });
-  rmSync(dir, { recursive: true, force: true });
-  renameSync(temp, dir);
+  rmSync(dir, { recursive: true, force: true, maxRetries: 5 });
+  try {
+    renameSync(temp, dir);
+  } catch {
+    // Windows can hold a fresh folder open for a moment, for example during a virus scan.
+    cpSync(temp, dir, { recursive: true });
+    rmSync(temp, { recursive: true, force: true });
+  }
   console.log(`Installed for ${label}: ${dir}`);
 }
 if (!failed && !args.includes('--uninstall')) {

@@ -90,7 +90,9 @@ python3 "<skill>/scripts/uiux.py" system "ceramics shop handmade"      # palette
 python3 "<skill>/scripts/uiux.py" themes editorial "ceramics shop"     # three contrasting theme directions
 ```
 
-`<skill>` is the folder holding this file. Put every suggestion through the default check. The database will happily
+`<skill>` is the folder holding this file. The tools run on Windows, macOS and Linux: where a command says `python3`, use
+`python` or `py -3` on Windows. With Node but no Python, `node "<skill>/library/hallmark/scripts/sloplint.mjs" <files>`
+still runs half of the checks. Put every suggestion through the default check. The database will happily
 offer "hero, features, CTA" and a stock palette.
 
 ## 4. Structure

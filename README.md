@@ -9,19 +9,18 @@ agents design, build and review interfaces that do not look AI-generated.
 
 ## Install
 
-**One command, any system with Node 18+** (installs for Claude Code, and in `~/.agents/skills` for Codex, Cursor, Gemini CLI and others):
+Works on **Windows, macOS and Linux**. Pick one.
 
-```bash
-npx github:AdityaOops/Ultimate-UI-UX
-```
+| You have | Run |
+|---|---|
+| **Node 18+, any system** | `npx github:AdityaOops/Ultimate-UI-UX` |
+| **Windows**, no Node | `irm https://raw.githubusercontent.com/AdityaOops/Ultimate-UI-UX/main/install.ps1 \| iex` in PowerShell |
+| **Mac or Linux**, no Node | `curl -fsSL https://raw.githubusercontent.com/AdityaOops/Ultimate-UI-UX/main/install.sh \| bash` in Terminal |
 
-**macOS or Linux without Node:**
+Each one installs the skill for Claude Code, and in `~/.agents/skills` for Codex, Cursor, Gemini CLI and others.
+Run it again to update.
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/AdityaOops/Ultimate-UI-UX/main/install.sh | bash
-```
-
-**As a Claude Code plugin:**
+**As a Claude Code plugin instead:**
 
 ```
 /plugin marketplace add AdityaOops/Ultimate-UI-UX
@@ -30,8 +29,27 @@ curl -fsSL https://raw.githubusercontent.com/AdityaOops/Ultimate-UI-UX/main/inst
 
 **With the skills CLI:** `npx skills add AdityaOops/Ultimate-UI-UX`
 
-Pick one method. Options for the first two: `--project` installs into the current folder only, `--claude` or `--agents` picks one location,
-`--uninstall` removes it. With `curl`, put options after `bash -s --`. Run the command again to update.
+<details>
+<summary>Options and uninstall</summary>
+
+| | npx | Windows PowerShell | Mac or Linux |
+|---|---|---|---|
+| This project only | `--project` | `-Project` | `--project` |
+| Claude Code only | `--claude` | `-Claude` | `--claude` |
+| Other agents only | `--agents` | `-Agents` | `--agents` |
+| Remove it | `--uninstall` | `-Uninstall` | `--uninstall` |
+
+Put npx options at the end of the command. For the other two:
+
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/AdityaOops/Ultimate-UI-UX/main/install.ps1))) -Uninstall
+```
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/AdityaOops/Ultimate-UI-UX/main/install.sh | bash -s -- --uninstall
+```
+
+</details>
 
 ## Use
 
@@ -75,12 +93,15 @@ python3 scripts/uiux.py search "error summary" --domain ux
 python3 scripts/uiux.py doctor                   # what works on this machine
 ```
 
-They need Python 3.8+. Node adds the craft checks, themes and photo search. Chrome is needed for screenshots.
+On Windows, type `python` or `py -3` instead of `python3`.
+
+They need Python 3.9+. Node adds the craft checks, themes and photo search. Screenshots need Chrome, Edge or Chromium.
+The design guidance itself works without any of them. `doctor` shows what is missing.
 
 ## Good to know
 
 - The install is about 14 MB. Large photo kits, demo sites and Impeccable's downloaded engine are not included.
-  `scripts/fetch-originals.sh` downloads the full originals at the versions used here.
+  `uiux.py originals` downloads the full originals at the versions used here.
 - affectUI's paid Pro components are not included.
 - The checker finds known patterns. It cannot tell you a design is good.
 

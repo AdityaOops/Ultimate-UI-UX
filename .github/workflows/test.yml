@@ -1,0 +1,59 @@
+name: Test
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+        python: ["3.9", "3.x"]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python tests/test.py
+  # The commands in the README, run the way a new user runs them.
+  published:
+    if: github.event_name == 'push'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    env:
+      REF: ${{ github.sha }}
+    steps:
+      - name: npx
+        shell: bash
+        run: |
+          npx -y "github:AdityaOops/Ultimate-UI-UX#$REF"
+          test -f ~/.claude/skills/ultimate-ui-ux/SKILL.md
+          npx -y "github:AdityaOops/Ultimate-UI-UX#$REF" --uninstall
+      - name: curl
+        if: runner.os != 'Windows'
+        run: |
+          curl -fsSL "https://raw.githubusercontent.com/AdityaOops/Ultimate-UI-UX/$REF/install.sh" | UIUX_REF="$REF" bash
+          test -f ~/.agents/skills/ultimate-ui-ux/SKILL.md
+      - name: Windows PowerShell 5.1
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          irm "https://raw.githubusercontent.com/AdityaOops/Ultimate-UI-UX/$env:REF/install.ps1" | iex
+          if (-not (Test-Path ~/.claude/skills/ultimate-ui-ux/SKILL.md)) { throw 'not installed' }
+          & ([scriptblock]::Create((irm "https://raw.githubusercontent.com/AdityaOops/Ultimate-UI-UX/$env:REF/install.ps1"))) -Uninstall
+          if (Test-Path ~/.claude/skills/ultimate-ui-ux) { throw 'not removed' }
+      - name: PowerShell 7
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          irm "https://raw.githubusercontent.com/AdityaOops/Ultimate-UI-UX/$env:REF/install.ps1" | iex
+          if (-not (Test-Path ~/.agents/skills/ultimate-ui-ux/SKILL.md)) { throw 'not installed' }
