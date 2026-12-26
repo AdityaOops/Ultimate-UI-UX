@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-nsd-anchor="colour field and type">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pawl Street Cycles, bike repair while you work</title>
+<meta name="description" content="Tell us what your bike is doing and see the price and pick-up time before you bring it in.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<style>
+/* Direction: frame enamel and tyre sidewalls. Celeste paint owns the first screen, wide
+   sidewall lettering carries the voice, brake-block red marks the one action. */
+:root {
+  --enamel: oklch(0.83 0.085 182);
+  --enamel-deep: oklch(0.76 0.09 182);
+  --paper: oklch(0.985 0.006 182);
+  --ink: oklch(0.24 0.035 195);
+  --ink-muted: oklch(0.42 0.035 195);
+  --line: oklch(0.24 0.035 195 / 0.22);
+  --action: oklch(0.52 0.19 28);
+  --action-press: oklch(0.45 0.17 28);
+  --on-action: oklch(0.99 0.005 28);
+  --font: "Archivo", "Arial Nova", sans-serif;
+  --s1: 0.25rem; --s2: 0.5rem; --s3: 0.75rem; --s4: 1rem; --s5: 1.5rem; --s6: 2rem; --s7: 3rem; --s8: 4.5rem; --s9: 7rem;
+  --text-s: 0.9375rem; --text: 1.0625rem; --text-l: 1.25rem; --text-xl: 1.75rem;
+  --text-section: clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
+  --text-poster: clamp(2.75rem, 0.9rem + 7.6vw, 7.75rem);
+  --radius: 0.375rem;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 var(--text)/1.55 var(--font); }
+h1, h2, h3, p, ul, dl, dd, fieldset { margin: 0; padding: 0; border: 0; }
+h1, h2 { font-stretch: 125%; font-weight: 800; letter-spacing: -0.025em; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+h2 { font-size: var(--text-section); line-height: 1.08; }
+a { color: inherit; text-underline-offset: 0.2em; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+::selection { background: var(--ink); color: var(--enamel); }
+.wrap { width: min(100% - 2.5rem, 78rem); margin-inline: auto; }
+.skip { position: absolute; left: var(--s4); top: var(--s2); transform: translateY(-200%); background: var(--ink); color: var(--paper); padding: var(--s2) var(--s4); }
+.skip:focus { transform: none; }
+
+.front { background: var(--enamel); }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s2) var(--s5); padding-block: var(--s4); }
+.name { font-stretch: 125%; font-weight: 700; }
+.top a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+h1 { font-size: var(--text-poster); line-height: 0.98; padding-block: var(--s5) var(--s6); }
+
+.quote { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: var(--s5) var(--s8); align-items: end; padding-bottom: var(--s7); }
+legend { padding: 0; font-size: var(--text-l); font-weight: 600; margin-bottom: var(--s4); }
+.faults { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.fault { position: relative; }
+.fault input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.fault span { display: flex; align-items: center; min-height: 2.75rem; padding: var(--s2) var(--s4); border: 1.5px solid var(--ink); border-radius: var(--radius); font-weight: 500; transition: background-color 150ms ease, color 150ms ease; }
+.fault input:checked + span { background: var(--ink); color: var(--enamel); }
+.fault input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 3px; }
+.fault input:active + span { background: var(--enamel-deep); color: var(--ink); }
+@media (hover: hover) and (pointer: fine) { .fault input:not(:checked):hover + span { background: var(--enamel-deep); } }
+.price { font-size: clamp(3rem, 2rem + 4vw, 5rem); font-stretch: 125%; font-weight: 800; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.when { min-height: 3.1em; margin-block: var(--s2) var(--s4); }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: var(--s3) var(--s5); border-radius: var(--radius); background: var(--action); color: var(--on-action); font-weight: 600; text-decoration: none; white-space: nowrap; transition: transform 140ms var(--ease-out), background-color 140ms ease; }
+.button:active { transform: scale(0.97); background: var(--action-press); }
+@media (hover: hover) and (pointer: fine) { .button:hover { background: var(--action-press); } }
+
+.band { padding-block: var(--s9); }
+.list { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--s6) var(--s8); }
+.list .intro p { margin-top: var(--s4); max-width: 34ch; color: var(--ink-muted); }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; vertical-align: baseline; padding: var(--s4) var(--s4) var(--s4) 0; border-top: 1px solid var(--line); }
+thead th { border: 0; font-size: var(--text-s); font-weight: 500; color: var(--ink-muted); }
+tbody th { font-size: var(--text-l); font-weight: 600; }
+.num { text-align: right; padding-right: 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.rules { background: var(--ink); color: var(--paper); }
+.rules h2 { max-width: 18ch; }
+.rules ul { list-style: none; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); gap: var(--s6) var(--s8); margin-top: var(--s7); }
+.rules li:first-child { font-size: var(--text-xl); line-height: 1.35; grid-row: span 2; max-width: 24ch; }
+.rules li { max-width: 44ch; }
+
+.visit { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--s7) var(--s8); align-items: start; }
+.visit address { font-style: normal; font-size: var(--text-l); margin-block: var(--s4) var(--s5); }
+.hours div { display: flex; justify-content: space-between; gap: var(--s4); padding-block: var(--s3); border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.hours dt { font-weight: 600; }
+footer { border-top: 1px solid var(--line); padding-block: var(--s5); font-size: var(--text-s); color: var(--ink-muted); }
+
+@media (max-width: 52rem) {
+  .quote, .list, .visit, .rules ul { grid-template-columns: minmax(0, 1fr); }
+  .band { padding-block: var(--s8); }
+  h1 { padding-block: var(--s4) var(--s5); }
+  .quote { gap: var(--s5); padding-bottom: var(--s6); }
+  .button { width: 100%; }
+  .long { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 1ms; }
+  .button:active { transform: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="front">
+  <header class="wrap top">
+    <span class="name">Pawl Street Cycles</span>
+    <a href="#visit">Find us and opening hours</a>
+  </header>
+  <main id="main" class="wrap">
+    <h1>What’s your bike doing?</h1>
+    <form class="quote" data-nsd-interaction aria-label="Repair price">
+      <fieldset>
+        <legend>Pick everything that sounds right</legend>
+        <div class="faults">
+          <label class="fault"><input type="checkbox" checked data-price="24" data-min="30"><span>Squeals when I brake</span></label>
+          <label class="fault"><input type="checkbox" data-price="18" data-min="20"><span>Skips gears</span></label>
+          <label class="fault"><input type="checkbox" data-price="14" data-min="15"><span>Flat tyre</span></label>
+          <label class="fault"><input type="checkbox" data-price="22" data-min="40"><span>Wheel wobbles</span></label>
+          <label class="fault"><input type="checkbox" data-price="36" data-min="45"><span>Pedals click</span></label>
+          <label class="fault"><input type="checkbox" data-price="12" data-min="15"><span>Chain is rusty</span></label>
+        </div>
+      </fieldset>
+      <div>
+        <div aria-live="polite" aria-atomic="true">
+          <p class="price" id="price">£24</p>
+          <p class="when" id="when">Parts and labour, sample price. Drop it off by 10:00 and it’s ready at 13:00.</p>
+        </div>
+        <a class="button" href="#visit">Bring it in</a>
+      </div>
+    </form>
+  </main>
+</div>
+
+<section class="band wrap list" aria-labelledby="prices">
+  <div class="intro">
+    <h2 id="prices">Every price we charge</h2>
+    <p>If we find something else, we ring you first. No call, no extra work.</p>
+  </div>
+  <table>
+    <thead><tr><th scope="col">Job</th><th scope="col" class="long">What we do</th><th scope="col" class="num">Price</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Brake pads, one wheel</th><td class="long">Fit new pads, clean the rim, set the cable</td><td class="num">£24</td></tr>
+      <tr><th scope="row">Gear tune</th><td class="long">Straighten the hanger, set limits and tension</td><td class="num">£18</td></tr>
+      <tr><th scope="row">Puncture</th><td class="long">New tube, and we find what caused it</td><td class="num">£14</td></tr>
+      <tr><th scope="row">Wheel true</th><td class="long">Straighten and tension, one wheel</td><td class="num">£22</td></tr>
+      <tr><th scope="row">Bottom bracket</th><td class="long">Replace the bearings the cranks turn on</td><td class="num">£36</td></tr>
+      <tr><th scope="row">Clean and oil</th><td class="long">Degrease, dry and oil the chain</td><td class="num">£12</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="rules band" aria-labelledby="fix">
+  <div class="wrap">
+    <h2 id="fix">We’ll tell you when it isn’t worth fixing</h2>
+    <ul>
+      <li>If the repair costs more than the bike, we say so before we pick up a spanner.</li>
+      <li>You get your old parts back in a bag, so you can see what was worn.</li>
+      <li>Kids’ bikes go to the front of the queue on Fridays. They need them for the weekend.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band wrap visit" id="visit" aria-labelledby="where">
+  <div>
+    <h2 id="where">Round the back of the market</h2>
+    <address>14 Pawl Street, blue shutter.<br>Ring the bell on the handlebar.</address>
+    <p>No appointment needed. Take your lock and lights home with you.</p>
+  </div>
+  <dl class="hours">
+    <div><dt>Monday to Thursday</dt><dd>08:00 to 18:30</dd></div>
+    <div><dt>Friday</dt><dd>08:00 to 19:30</dd></div>
+    <div><dt>Saturday</dt><dd>09:00 to 16:00</dd></div>
+    <div><dt>Sunday</dt><dd>Closed, out riding</dd></div>
+  </dl>
+</section>
+<footer><p class="wrap">Sample page made with Ultimate UI UX. The shop, its prices and its hours are invented.</p></footer>
+
+<script>
+const boxes = [...document.querySelectorAll('.fault input')];
+const price = document.getElementById('price');
+const when = document.getElementById('when');
+function update() {
+  const on = boxes.filter((b) => b.checked);
+  const total = on.reduce((n, b) => n + Number(b.dataset.price), 0);
+  const minutes = on.reduce((n, b) => n + Number(b.dataset.min), 0);
+  price.textContent = '£' + total;
+  if (!on.length) { when.textContent = 'Nothing picked. Not sure? Bring it in and we’ll look for free.'; return; }
+  const ready = minutes <= 45 ? '13:00' : minutes <= 100 ? '16:00' : '18:00';
+  when.textContent = `Parts and labour, sample price. Drop it off by 10:00 and it’s ready at ${ready}.`;
+}
+boxes.forEach((b) => b.addEventListener('change', update));
+update();
+</script>
+</body>
+</html>
