@@ -13,9 +13,9 @@ Works on **Windows, macOS and Linux**. Pick one.
 
 | You have | Run |
 |---|---|
-| **Node 18+, any system** | `npx github:AdityaOops/Ultimate-UI-UX` |
-| **Windows**, no Node | `irm https://raw.githubusercontent.com/AdityaOops/Ultimate-UI-UX/main/install.ps1 \| iex` in PowerShell |
-| **Mac or Linux**, no Node | `curl -fsSL https://raw.githubusercontent.com/AdityaOops/Ultimate-UI-UX/main/install.sh \| bash` in Terminal |
+| **Node 18+ and Git, any system** | `npx github:AdityaOops/Ultimate-UI-UX` |
+| **Windows**, nothing else needed | `irm https://raw.githubusercontent.com/AdityaOops/Ultimate-UI-UX/main/install.ps1 \| iex` in PowerShell |
+| **Mac or Linux**, nothing else needed | `curl -fsSL https://raw.githubusercontent.com/AdityaOops/Ultimate-UI-UX/main/install.sh \| bash` in Terminal |
 
 Each one installs the skill for Claude Code, and in `~/.agents/skills` for Codex, Cursor, Gemini CLI and others.
 Run it again to update.
