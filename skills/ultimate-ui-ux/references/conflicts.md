@@ -1,7 +1,17 @@
-# Where the ten sources disagree
+# Settled conflicts
 
-They were written separately and contradict each other in places. These are the settled answers. If a library file says
-otherwise, follow this page.
+The library files were written separately and contradict each other in places. These are the final answers. If a library
+file says otherwise, follow this page.
+
+**Not listed here?** Go down this list and stop at the first line that decides it:
+
+1. The order in `SKILL.md`, "Who decides".
+2. The option that fits the mode: Persuade, Operate, Read or Experience.
+3. The option more people can use.
+4. The option that comes from this product's content.
+5. The simpler option, and the one easier to undo.
+
+Say the choice in one line if the user would notice it. Do not ask about it unless it changes what they get.
 
 | Question | Sources say | Settled |
 |---|---|---|
@@ -25,3 +35,11 @@ otherwise, follow this page.
 | How many questions | from one to five | One message, five topics, only what is unknown |
 | Process files | several demand their own stamps, logs and folders | None required. `DESIGN.md` when the project has more than one screen |
 | Sub-agents for review | impeccable requires two | Optional. Judge first, run the checker second |
+| Default look | d3motion: blue accent, near-black surfaces, Plus Jakarta Sans; others: from the subject | From the subject. No house style |
+| Accent per topic | d3motion: green for finance, indigo for AI, rose for health | One accent from the brand. Status colours only for status |
+| Springs or curves | d3motion: springs for all physical UI; emil: curves by default | Curves by default. Springs for drag, release and shape changes |
+| Constant movement | d3motion: every card must feel alive; others: one moment | One moment on a page. Timed scenes may do more, within one story |
+| Strong bounce (`pop`) | d3motion: icons, badges, code inputs | Rare celebrations in a playful product only |
+| Animated blur | d3motion uses it in shape changes | At most 4px, on a small element, for a crossfade. Never on a page-size layer |
+| Numbered or capital section tags | d3motion uses "01 · SOURCE" | Refused by default, as in step 5 |
+| Several design skills installed | each claims to lead | "With other skills installed" in `SKILL.md` |

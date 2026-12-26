@@ -19,8 +19,8 @@ main() {
   [ "$claude$agents" = "00" ] && { claude=1; agents=1; }
 
   local targets=()
-  [ "$claude" = 1 ] && targets+=("$base/.claude/skills/$name")
-  [ "$agents" = 1 ] && targets+=("$base/.agents/skills/$name")
+  [ "$claude" = 1 ] && targets+=("$base/.claude/skills/$name|Claude Code")
+  [ "$agents" = 1 ] && targets+=("$base/.agents/skills/$name|Codex, Antigravity, Cursor and others")
 
   local src="" self="${BASH_SOURCE[0]:-}"
   if [ -n "$self" ] && [ -f "$(dirname "$self")/skills/$name/SKILL.md" ]; then
@@ -35,8 +35,9 @@ main() {
     [ -f "$src/SKILL.md" ] || { echo "The download did not contain the skill." >&2; return 1; }
   fi
 
-  local dir failed=0
+  local dir label failed=0
   for dir in "${targets[@]}"; do
+    label="${dir##*|}"; dir="${dir%|*}"
     # Only ever replace or remove a folder that is this skill.
     if [ -e "$dir" ] && ! grep -qx "name: $name" "$dir/SKILL.md" 2>/dev/null; then
       echo "Skipped $dir: something else is already there. Move it and run this again." >&2
@@ -52,7 +53,7 @@ main() {
     cp -R "$src" "$dir.new"
     rm -rf "$dir"
     mv "$dir.new" "$dir"
-    echo "Installed: $dir"
+    echo "Installed for $label: $dir"
   done
   if [ "$failed" = 0 ] && [ "$remove" = 0 ]; then
     printf '\nStart a new session and ask: "Use ultimate-ui-ux to design a landing page for ..."\n'

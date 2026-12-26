@@ -58,7 +58,8 @@ function Install-UltimateUiUx {
             Copy-Item -LiteralPath $source -Destination $new -Recurse
             if (Test-Path -LiteralPath $dir) { Remove-Item -LiteralPath $dir -Recurse -Force }
             Move-Item -LiteralPath $new -Destination $dir
-            Write-Host "Installed: $dir"
+            $label = if ($dir -like '*.claude*') { 'Claude Code' } else { 'Codex, Antigravity, Cursor and others' }
+            Write-Host "Installed for ${label}: $dir"
         }
         if ($skipped) { throw "Something else is already at $($skipped -join ', '). Move it and run this again." }
         if (-not $Uninstall) {

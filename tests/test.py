@@ -50,6 +50,12 @@ def skill_files():
     assert not bad, bad
     longest = max(len(os.path.relpath(os.path.join(d, f), SKILL)) for d, _, fs in os.walk(SKILL) for f in fs)
     assert longest < 120, f"{longest} characters is too long for Windows"
+    version = json.loads(read(f"{ROOT}/package.json"))["version"]
+    assert f'version: "{version}"' in text
+    assert json.loads(read(f"{ROOT}/.claude-plugin/plugin.json"))["version"] == version
+    assert json.loads(read(f"{ROOT}/.claude-plugin/marketplace.json"))["plugins"][0]["version"] == version
+    listed = set(re.findall(r"^\| `(\S+?)` \|", read(f"{ROOT}/THIRD_PARTY_NOTICES.md"), re.M))
+    assert listed == set(names.split("|")), listed ^ set(names.split("|"))
     passed("skill files")
 
 
@@ -80,6 +86,22 @@ def tools():
         assert "\n3." in u("themes", "editorial", "bakery").replace("\r", "")
         assert "credit" in u("photos", "bakery")
         passed("themes, photos")
+        core = os.path.join(T, "core.mjs")
+        shutil.copy(os.path.join(copy, "library", "d3motion", "scripts", "d3motion-core.js"), core)
+        call(["node", "--input-type=module", "-e", """
+          import assert from 'node:assert';
+          const m = await import('./core.mjs');
+          for (const f of [m.spring, m.soft, m.expo, m.io]) { assert.equal(f(0), 0); assert.equal(f(1), 1); }
+          const before = JSON.stringify(m.SPRING_PRESETS), s = m.createSpring(0, 'follow');
+          s.setTarget(1, 'settle');
+          for (let i = 0; i < 240; i++) s.step(1 / 60);
+          assert(s.isSettled());
+          assert.equal(JSON.stringify(m.SPRING_PRESETS), before);
+          const at = (t) => m.tw(t, 2, 0.5, [0, 10, 20], 0.6), first = at(3);
+          at(0.5);
+          assert.equal(at(3), first);
+        """], cwd=T)
+        passed("springs")
     sys.path.insert(0, os.path.join(copy, "scripts"))
     import uiux
     if uiux.find_chrome():

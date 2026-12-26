@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Maintainer tool: rebuilds skills/ultimate-ui-ux/library from the ten source repositories.
+# Maintainer tool: rebuilds skills/ultimate-ui-ux/library from the source repositories.
 # Usage: tools/build-library.sh <dir holding clones named owner__repo>
 set -euo pipefail
 SRC="$(cd "$1" && pwd)"
@@ -61,7 +61,12 @@ d="$SRC/prathameshagrawal__design-anti-slop"; o="$LIB/design-anti-slop"; mkdir -
 take "$d/skills/design-anti-slop" "$o"/tmp; mv "$o"/tmp/* "$o"/; rmdir "$o/tmp"
 take "$d/README.md" "$o/README.md"
 
-# One skill, not eleven: nested SKILL.md files become GUIDE.md so agents register only the parent.
+d="$SRC/uxbyrishi__d3motion-pro-skill"; o="$LIB/d3motion"; mkdir -p "$o"
+take "$d/skills/d3motion-pro/SKILL.md" "$o/SKILL.md"
+take "$d/skills/d3motion-pro/references" "$o/references"; take "$d/skills/d3motion-pro/scripts" "$o/scripts"
+take "$d/LICENSE" "$o/LICENSE"
+
+# One skill, not many: nested SKILL.md files become GUIDE.md so agents register only the parent.
 find "$LIB" -name SKILL.md | while read -r f; do mv "$f" "$(dirname "$f")/GUIDE.md"; done
 find "$LIB" -name '*.md' -print0 | xargs -0 sed -i 's/SKILL\.md/GUIDE.md/g'
 # The taste guide carries a Stop hook for a gate script that is not bundled. Drop it.
@@ -82,6 +87,15 @@ mark = "\ndef find_chrome("
 assert mark in t
 t = t.replace(mark, '\ndef file_url(path: str) -> str:\n    return pathlib.Path(path).absolute().as_uri()\n\n' + mark, 1)
 t = t.replace("import os\n", "import os\nimport pathlib\n", 1)
+open(p, "w", encoding="utf-8").write(t)
+PY
+# createSpring kept a reference to the shared preset, so overriding one spring changed every other one. Copy it.
+python3 -I - "$LIB/d3motion/scripts/d3motion-core.js" <<'PY'
+import sys
+p = sys.argv[1]; t = open(p, encoding="utf-8").read()
+old = "const cfg = typeof preset === 'string' ? SPRING_PRESETS[preset] || SPRING_PRESETS.settle : preset;"
+assert old in t
+t = t.replace(old, "const cfg = { ...(typeof preset === 'string' ? SPRING_PRESETS[preset] || SPRING_PRESETS.settle : preset) };")
 open(p, "w", encoding="utf-8").write(t)
 PY
 find "$LIB" -name '.DS_Store' -delete

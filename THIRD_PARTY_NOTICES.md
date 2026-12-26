@@ -1,7 +1,7 @@
-# Credits and licenses
+# Third-party notices
 
-Ultimate UI UX exists because ten authors shared their work. This is an independent project. None of them made it,
-reviewed it or endorses it.
+This project includes files from the projects below. Their licenses require these notices to stay with the files.
+Ultimate UI UX is independent. None of these authors made it, reviewed it or endorses it.
 
 | Folder in `skills/ultimate-ui-ux/library/` | Source | License |
 |---|---|---|
@@ -15,6 +15,7 @@ reviewed it or endorses it.
 | `no-slop-design` | [agshinrajabov/no-slop-design](https://github.com/agshinrajabov/no-slop-design), Agshin Rajabov and contributors | MIT |
 | `hallmark` | [Nutlope/hallmark](https://github.com/Nutlope/hallmark), Hallmark contributors | MIT |
 | `emil` | [emilkowalski/skills](https://github.com/emilkowalski/skills), Emil Kowalski | MIT |
+| `d3motion` | [uxbyrishi/d3motion-pro-skill](https://github.com/uxbyrishi/d3motion-pro-skill), Copyright (c) 2026 D3 Motion (d3motion.pro) | MIT |
 
 Exact versions are in `library/SOURCES.txt`. The license text sits in each folder.
 
@@ -24,6 +25,7 @@ Exact versions are in `library/SOURCES.txt`. The license text sits in each folde
 - Every `SKILL.md` was renamed `GUIDE.md`, and mentions of that file name inside the Markdown files were updated.
 - A `hooks` block was removed from the front matter of `taste/GUIDE.md`, because the script it calls is not bundled.
 - `no-slop-design/scripts/shoot.py` was changed to build file addresses in a way that works on Windows.
+- `d3motion/scripts/d3motion-core.js`: `createSpring` now copies its preset, so overriding one spring no longer changes the rest.
 - Hallmark's theme pictures and Anthropic's theme showcase PDF were removed.
 
 `tools/build-library.sh` performs all of these steps, so they can be checked or repeated.

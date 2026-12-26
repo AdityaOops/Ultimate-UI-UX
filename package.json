@@ -1,11 +1,11 @@
 {
   "name": "ultimate-ui-ux",
-  "version": "1.0.0",
-  "description": "One UI and UX design skill for AI coding agents, built from ten open-source skills.",
-  "license": "SEE LICENSE IN NOTICE.md",
+  "version": "1.1.0",
+  "description": "One UI and UX design skill for Claude Code, Codex, Antigravity and other AI coding agents.",
+  "license": "SEE LICENSE IN THIRD_PARTY_NOTICES.md",
   "repository": { "type": "git", "url": "git+https://github.com/AdityaOops/Ultimate-UI-UX.git" },
   "bin": { "ultimate-ui-ux": "installer/install.mjs" },
-  "files": ["installer", "skills", "LICENSE", "NOTICE.md", "README.md"],
+  "files": ["installer", "skills", "LICENSE", "THIRD_PARTY_NOTICES.md", "README.md"],
   "engines": { "node": ">=18" },
   "scripts": { "test": "python3 tests/test.py" }
 }

@@ -15,10 +15,10 @@ if (bad || args.includes('--help') || args.includes('-h')) {
   if (bad) console.error(`Unknown option: ${bad}\n`);
   console.log(`Usage: npx github:AdityaOops/Ultimate-UI-UX [options]
 
-  (no options)   install for every project, for Claude Code and for agents that read ~/.agents/skills
+  (no options)   install for every project, for Claude Code, Codex, Antigravity and others
   --project      install into the current folder instead of your home folder
   --claude       Claude Code only
-  --agents       .agents/skills only (Codex, Cursor, Gemini CLI and others)
+  --agents       .agents/skills only (Codex, Antigravity, Cursor, Gemini CLI and others)
   --uninstall    remove it`);
   process.exit(bad ? 2 : 0);
 }
@@ -27,7 +27,7 @@ const base = args.includes('--project') ? process.cwd() : homedir();
 const both = args.includes('--claude') === args.includes('--agents');
 const targets = [];
 if (both || args.includes('--claude')) targets.push(['Claude Code', join(base, '.claude', 'skills', NAME)]);
-if (both || args.includes('--agents')) targets.push(['Codex, Cursor, Gemini CLI and others', join(base, '.agents', 'skills', NAME)]);
+if (both || args.includes('--agents')) targets.push(['Codex, Antigravity, Cursor and others', join(base, '.agents', 'skills', NAME)]);
 
 // Only ever replace or remove a folder that is this skill.
 const isOurs = (dir) => {

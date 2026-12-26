@@ -1,0 +1,7 @@
+interface:
+  display_name: "Ultimate UI UX"
+  short_description: "Design, build and review interfaces with a point of view"
+  brand_color: "#F2B705"
+  default_prompt: "Use $ultimate-ui-ux to review this interface and fix what looks generic."
+policy:
+  allow_implicit_invocation: true

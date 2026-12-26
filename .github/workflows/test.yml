@@ -66,3 +66,12 @@ jobs:
         run: |
           irm "https://raw.githubusercontent.com/AdityaOops/Ultimate-UI-UX/$env:REF/install.ps1" | iex
           if (-not (Test-Path ~/.agents/skills/ultimate-ui-ux/SKILL.md)) { throw 'not installed' }
+      # The PowerShell and curl steps above leave the skill installed. Pinned, so a new Codex release cannot break this.
+      - name: Codex lists the skill once
+        shell: bash
+        run: |
+          npm install --silent --prefix "$RUNNER_TEMP/codex" @openai/codex@0.180.0
+          mkdir -p ~/.codex
+          "$RUNNER_TEMP/codex/node_modules/.bin/codex" debug prompt-input hello > "$RUNNER_TEMP/prompt.json"
+          test "$(grep -o -- '- ultimate-ui-ux: ' "$RUNNER_TEMP/prompt.json" | wc -l)" -eq 1
+          ! grep -q 'ultimate-ui-ux[/\\]*library' "$RUNNER_TEMP/prompt.json"

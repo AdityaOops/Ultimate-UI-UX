@@ -12,7 +12,7 @@
   uiux.py themes <genre> "<brief>"                    three theme directions
                                                       genre: editorial, modern-minimal, atmospheric, playful
   uiux.py photos "<subject>"                          Wikimedia Commons candidates with credits
-  uiux.py originals [folder]                          download the ten full source repositories (about 600 MB)
+  uiux.py originals [folder]                          download the full source repositories (about 600 MB)
   uiux.py doctor                                      what works on this machine
 
 Works on Windows, macOS and Linux. On Windows run it with `python` or `py -3`.
@@ -193,6 +193,27 @@ def check(args):
     return 1 if counts["fix"] else 0
 
 
+# Design skills whose advice is already merged here. Loading one beside this skill gives two sets of rules.
+MERGED = {"affectui", "d3motion-pro", "design-anti-slop", "design-taste-frontend", "frontend-design", "hallmark",
+          "impeccable", "no-slop-design", "no-slop-ui", "taste-skill", "theme-factory", "ui-ux-pro-max"}
+
+
+def neighbours():
+    """Lists installed skills that overlap with this one. Changes nothing."""
+    roots = [os.path.join(base, *parts) for base in (os.path.expanduser("~"), os.getcwd()) for parts in (
+        (".claude", "skills"), (".agents", "skills"), (".codex", "skills"), (".cursor", "skills"),
+        (".gemini", "skills"), (".gemini", "config", "skills"))]
+    overlap = {}
+    for root in dict.fromkeys(roots):
+        if os.path.isdir(root):
+            for name in MERGED.intersection(os.listdir(root)):
+                overlap.setdefault(name, []).append(root)
+    for name in sorted(overlap):
+        print(f"Overlap {name} in {', '.join(overlap[name])}: already merged here, so do not load both for one job")
+    if not overlap:
+        print("Overlap none, no other copy of the merged skills found")
+
+
 def doctor(_):
     chrome = find_chrome()
     print(f"Python  {sys.version.split()[0]}  check, contrast, scale, tokens, search, system")
@@ -200,10 +221,11 @@ def doctor(_):
     version = subprocess.run([node, "--version"], stdout=subprocess.PIPE).stdout.decode().strip() if node else None
     print(f"Node    {version or 'not found, get it from nodejs.org'}  craft checks, themes, photos")
     print(f"Chrome  {chrome or 'not found, set CHROME to its full path'}  shoot")
-    missing = [d for d in ("affectui", "anthropic", "design-anti-slop", "emil", "hallmark", "impeccable",
+    missing = [d for d in ("affectui", "anthropic", "d3motion", "design-anti-slop", "emil", "hallmark", "impeccable",
                            "no-slop-design", "no-slop-ui", "taste", "ui-ux-pro-max")
                if not os.path.isdir(os.path.join(LIB, d))]
-    print("Library " + (f"incomplete, missing: {', '.join(missing)}. Reinstall." if missing else "complete, 10 sources"))
+    print("Library " + (f"incomplete, missing: {', '.join(missing)}. Reinstall." if missing else "complete"))
+    neighbours()
     return 1 if missing else 0
 
 

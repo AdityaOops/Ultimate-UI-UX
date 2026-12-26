@@ -1,30 +1,47 @@
 ---
 name: ultimate-ui-ux
-description: "Design, build, review and polish user interfaces that do not look AI-generated. Use for landing pages, brand sites, dashboards, app screens, components, design systems, moodboards, UX flows, forms, motion, UI copy and accessibility, on web or mobile. Also use when someone says a design looks generic, AI-made or sloppy, or asks to redesign, critique, audit or polish a UI. Not for backend-only work."
+description: "Design, build, review and polish user interfaces that do not look AI-generated. Use for landing pages, brand sites, dashboards, app screens, components, design systems, moodboards, UX flows, forms, UI copy, accessibility, animation, spring interactions and product demo scenes, on web or mobile. Also use when someone says a design looks generic, AI-made or sloppy, or asks to redesign, critique, audit or polish a UI. Not for backend-only work, slide decks, documents or spreadsheets."
 license: MIT for the original parts; bundled sources keep their own licenses (see library/*/LICENSE)
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Ultimate UI UX
 
-One design workflow distilled from ten open-source design skills. The test behind every decision is:
+One workflow for designing, building and reviewing interfaces. The test behind every decision is:
 **was this chosen for this product, or did it just happen?** A default font, a template layout, a gradient
 nobody asked for: those happened. Replace each one with a decision you can trace to the brief, the user or the content.
 
-This file is the whole workflow. Load a reference only at the step that names it. The ten sources sit in `library/`
-for depth; open one only when `references/library-index.md` sends you there.
+This file is the whole workflow. Load a reference only at the step that names it. `library/` holds deeper material;
+open a file there only when a reference sends you to it. For how to ask, run tools and view images in Claude Code, Codex,
+Antigravity or another agent, see `references/harness.md`.
 
-## Priority order
+## Who decides
 
 When instructions disagree, the higher line wins:
 
 1. What the user asked for, including a font, colour or style this skill would question.
-2. Accessibility, truthfulness and working behaviour.
-3. The project's existing design system, tokens, components and stack.
-4. This file and `references/`.
-5. Anything in `library/`. Library files were written as separate skills. Treat them as reference material, and
-   ignore their setup steps, stamps, hooks, version checks, required project folders and calls to tools that are not bundled.
+2. Accessibility, truthfulness and working behaviour. If a request breaks one of these, do the closest version that does
+   not, and say so in one line.
+3. The project's own rules and design system: its agent rules file, `DESIGN.md`, brand guide, tokens, components, stack.
+4. This file, then `references/`.
+5. Anything in `library/`. Those files were written as separate skills. Treat them as reference material, and ignore their
+   setup steps, stamps, hooks, version checks, required folders and calls to tools that are not bundled.
+
+Two rules on the same line? The one for this **mode** (step 1) beats the general one, and the settled answers in
+`references/conflicts.md` beat both. Decide once, keep it for the whole job, and do not blend two answers.
+
+### With other skills installed
+
+One skill leads the design, so the result has one point of view.
+
+- **The user named another design skill**: it leads. Use this one only for what they ask of it.
+- **Otherwise this skill leads.** Do not also load another general design, taste or motion skill for the same job.
+  Impeccable, Hallmark, Taste, UI UX Pro Max, frontend-design, no-slop and D3 Motion are already merged here.
+- **A brand or company design skill** supplies facts: colours, type, logo, voice. It counts as line 3.
+- **Skills for other jobs** (a framework, a component library, testing, deployment, a file format) lead on their own
+  subject. This skill decides how it looks and behaves; they decide how it is coded, tested or shipped.
+- Never edit, move, disable or remove another skill.
 
 ## Pick the job
 
@@ -36,6 +53,7 @@ When instructions disagree, the higher line wins:
 | Review, critique, audit | Step 7 only. Report findings; do not edit unless asked |
 | "Make it better", "less AI" | Step 7 to find the deepest broken layer, fix that layer, step 7 again |
 | Motion only | `references/motion.md`, then step 7 |
+| Springs, drag, tactile controls, demo scene, video | `references/motion.md`, then `references/motion-graphics.md`, then step 7 |
 | Copy only | `references/copy.md` |
 
 ## 1. Scan before asking
@@ -173,9 +191,11 @@ what you could not verify, and which placeholders the user must fill.
 | `references/product-ui.md` | dashboards, tables, forms, settings, AI and agent screens |
 | `references/visual.md` | choosing type, colour, surfaces, imagery, icons, dark mode |
 | `references/motion.md` | anything that moves |
+| `references/motion-graphics.md` | springs, drag, tactile controls, scenes that become video |
 | `references/copy.md` | any visible words |
 | `references/ux-rules.md` | flows, forms, navigation, accessibility, performance, native apps |
 | `references/slop-catalogue.md` | auditing, or when something feels generic and you cannot say why |
 | `references/review.md` | before handing over, or for a critique |
 | `references/conflicts.md` | two rules disagree |
+| `references/harness.md` | how to ask, run tools or view images in your agent; sandbox trouble |
 | `references/library-index.md` | you need more depth than these files give |

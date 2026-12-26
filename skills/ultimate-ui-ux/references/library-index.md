@@ -1,6 +1,6 @@
 # Library index
 
-The ten sources, trimmed to guidance and working tools. Read one file for one question; do not load a whole folder.
+The bundled sources, trimmed to guidance and working tools. Read one file for one question; do not load a whole folder.
 Read files in place: their relative links resolve from their own folder. `GUIDE.md` is each source's original `SKILL.md`,
 renamed so that only this skill registers.
 
@@ -26,6 +26,7 @@ renamed so that only this skill registers.
 | **Brand pages** | `hallmark/references/anatomy.md`, `layout.md`, `macrostructures.md`, `themes/<slug>.md`, `brand-truth.md` |
 | Images and photo sourcing | `hallmark/references/imagery.md` |
 | **Motion polish** | `emil/skills/animate/GUIDE.md`, `choreograph`, `gestures`, `review-animations`, `remove-animations` |
+| **Springs and timed scenes** | `d3motion/references/motion-engine.md`, `interactions.md`, `ui-patterns.md`, `d3motion/scripts/d3motion-core.js`. Ignore `design-tokens.md`, its house style |
 | Native feel, Swift, Expo | `emil/skills/apple-design`, `mobile-native`, `write-swift`, `animate-expo` |
 
 ## Left out, on purpose
@@ -35,6 +36,7 @@ These need tools or media that are not bundled. If a file calls them, skip the s
 - `impeccable` commands (its downloaded engine, live browser mode and hooks)
 - `taste` scripts and its large photo, icon and scene kits
 - `hallmark` theme pictures: use each theme's written description
+- uploading to d3motion.pro: offer it, never do it unasked
 - demo sites, tests and install scripts
 
 The full originals are pinned in `library/SOURCES.txt`; run `uiux.py originals <folder>` to download them (about 600 MB, needs git).

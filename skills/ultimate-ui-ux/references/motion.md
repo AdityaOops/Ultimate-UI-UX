@@ -48,7 +48,7 @@ stalls at the moment the user is watching.
 - Press: `scale(0.97)` on `:active`. Hover: change colour, border or underline. No lift-and-scale on every card.
 - Anything triggered quickly must be interruptible: transitions or springs, not keyframes.
 - Leave the way it entered, usually faster.
-- Springs for drag and gestures, bounce 0.1 to 0.3. No bounce on ordinary controls.
+- Springs for drag and gestures, bounce 0.1 to 0.3. No bounce on ordinary controls. Numbers: `motion-graphics.md`.
 - Groups entering together: 30 to 80ms stagger, once.
 - First tooltip waits; its neighbours open at once. No delay on keyboard focus.
 - Gate hover movement with `@media (hover: hover) and (pointer: fine)`.
@@ -56,7 +56,7 @@ stalls at the moment the user is watching.
 ## 6. Pages
 
 One authored moment beats ten small ones. No fade-up on every section. Never hide content until JavaScript runs. Never
-hijack scrolling. Moving or auto-playing content needs a pause control.
+hijack scrolling. Moving or auto-playing content needs a pause control. Demo scenes and video: `motion-graphics.md`.
 
 ## 7. Reduced motion
 

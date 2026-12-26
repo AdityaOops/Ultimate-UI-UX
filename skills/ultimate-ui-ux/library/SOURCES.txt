@@ -8,3 +8,4 @@ flohoeller/affectui d694347c069ecfa20e52105bb5a4a71d8ed1d2a6
 nextlevelbuilder/ui-ux-pro-max-skill 05005b894a4aea3a95158811623df70d3e7ce00d
 pbakaus/impeccable db524262c0fb5816e768eb54929d5ff7bcd0b143
 prathameshagrawal/design-anti-slop 5937afd3cd2fd271d0655bf166c1e115dc817f4c
+uxbyrishi/d3motion-pro-skill 7e9c45c1e542112c867d36a6f1a65406f9e17cb8
