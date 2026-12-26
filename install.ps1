@@ -31,7 +31,13 @@ function Install-UltimateUiUx {
             New-Item -ItemType Directory -Path $temp | Out-Null
             Write-Host 'Downloading AdityaOops/Ultimate-UI-UX ...'
             $zip = Join-Path $temp 's.zip'
-            Invoke-WebRequest -UseBasicParsing -Uri "https://codeload.github.com/AdityaOops/Ultimate-UI-UX/zip/$Ref" -OutFile $zip
+            for ($try = 1; $true; $try++) {
+                try {
+                    Invoke-WebRequest -UseBasicParsing -Uri "https://codeload.github.com/AdityaOops/Ultimate-UI-UX/zip/$Ref" -OutFile $zip
+                    break
+                }
+                catch { if ($try -ge 4) { throw }; Start-Sleep -Seconds (2 * $try) }
+            }
             Add-Type -AssemblyName System.IO.Compression.FileSystem
             [IO.Compression.ZipFile]::ExtractToDirectory($zip, (Join-Path $temp 'x'))
             $root = Get-ChildItem -LiteralPath (Join-Path $temp 'x') -Directory | Select-Object -First 1

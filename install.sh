@@ -29,7 +29,7 @@ main() {
     tmp="$(mktemp -d)"
     trap 'rm -rf "$tmp"' EXIT
     echo "Downloading $repo ..."
-    curl -fsSL "https://codeload.github.com/$repo/tar.gz/$ref" -o "$tmp/skill.tgz"
+    curl -fsSL --retry 4 "https://codeload.github.com/$repo/tar.gz/$ref" -o "$tmp/skill.tgz"
     tar -xzf "$tmp/skill.tgz" -C "$tmp"
     src="$(find "$tmp" -maxdepth 4 -type d -path "*/skills/$name" | head -n 1)"
     [ -f "$src/SKILL.md" ] || { echo "The download did not contain the skill." >&2; return 1; }
