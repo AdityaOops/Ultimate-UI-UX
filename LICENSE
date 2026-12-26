@@ -2,6 +2,11 @@ MIT License
 
 Copyright (c) 2026 AdityaOops
 
+This license covers the original parts of this repository: README.md, SKILL.md,
+references/, scripts/, the installers, tools/ and tests/. Everything under
+skills/ultimate-ui-ux/library/ belongs to its own authors and keeps its own
+license. See NOTICE.md.
+
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights

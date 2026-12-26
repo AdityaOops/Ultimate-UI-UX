@@ -1,0 +1,10 @@
+{
+  "name": "ultimate-ui-ux",
+  "version": "1.0.0",
+  "description": "One UI and UX design skill built from ten open-source ones: direction, layout, components, motion, copy, UX rules and a review step, so interfaces stop looking AI-generated.",
+  "author": { "name": "AdityaOops", "url": "https://github.com/AdityaOops" },
+  "homepage": "https://github.com/AdityaOops/Ultimate-UI-UX",
+  "repository": "https://github.com/AdityaOops/Ultimate-UI-UX",
+  "license": "MIT",
+  "keywords": ["ui", "ux", "design", "frontend", "accessibility", "motion", "design-system"]
+}

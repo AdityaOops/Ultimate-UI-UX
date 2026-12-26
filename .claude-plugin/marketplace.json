@@ -1,0 +1,14 @@
+{
+  "name": "ultimate-ui-ux",
+  "owner": { "name": "AdityaOops", "url": "https://github.com/AdityaOops" },
+  "metadata": { "description": "Ultimate UI UX, one design skill built from ten." },
+  "plugins": [
+    {
+      "name": "ultimate-ui-ux",
+      "source": "./",
+      "description": "Design, build and review interfaces that do not look AI-generated.",
+      "version": "1.0.0",
+      "license": "MIT"
+    }
+  ]
+}

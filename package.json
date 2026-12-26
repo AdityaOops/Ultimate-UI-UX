@@ -1,0 +1,11 @@
+{
+  "name": "ultimate-ui-ux",
+  "version": "1.0.0",
+  "description": "One UI and UX design skill for AI coding agents, built from ten open-source skills.",
+  "license": "SEE LICENSE IN NOTICE.md",
+  "repository": { "type": "git", "url": "git+https://github.com/AdityaOops/Ultimate-UI-UX.git" },
+  "bin": { "ultimate-ui-ux": "installer/install.mjs" },
+  "files": ["installer", "skills", "LICENSE", "NOTICE.md", "README.md"],
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "bash tests/test.sh" }
+}
