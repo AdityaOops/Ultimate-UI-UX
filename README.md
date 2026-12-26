@@ -114,13 +114,13 @@ Then say what you want in plain words:
 - *Make this slider feel good to drag.*
 - *Build a six-second product demo I can turn into a video.*
 
-![A bike repair shop page with a large photo, a plain headline and a live price picker](examples/bike-repair.png)
+![A bike repair shop page: the headline What's your bike doing?, buttons to pick the problem, and a live price](examples/bike-repair.png)
 
 *Made with the skill. [See the source.](examples/bike-repair.html)*
 
 ## What it covers
 
-| | |
+| Area | Includes |
 |---|---|
 | **Pages** | landing pages, brand sites, shops, portfolios, docs |
 | **Product UI** | dashboards, tables, forms, settings, AI chat and agent screens |
@@ -132,10 +132,13 @@ Then say what you want in plain words:
 
 ## How it works
 
-```mermaid
-flowchart LR
-  A[Scan the project] --> B[Ask once] --> C[Choose a direction] --> D[Structure] --> E[Build] --> F[Look at it] --> G[Review and fix]
-```
+1. **Scan** the project for an existing design system.
+2. **Ask** once, only for what it could not find.
+3. **Choose a direction** that belongs to this product.
+4. **Structure** the page around what the visitor came to do.
+5. **Build** in your stack.
+6. **Look** at the result on desktop and phone.
+7. **Review** it and fix the weakest part first.
 
 Small jobs skip steps. A button change does not start a brand workshop, and a review never edits your files.
 
